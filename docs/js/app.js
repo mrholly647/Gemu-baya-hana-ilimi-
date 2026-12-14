@@ -36,6 +36,16 @@ document.addEventListener("DOMContentLoaded", function () {
             url: "parts-of-speech.html#adverbs"
         },
         {
+            title: "Prepositions",
+            keywords: "preposition prepositions time place direction movement position under over in on at between among into through across",
+            url: "parts-of-speech.html#prepositions"
+        },
+        {
+            title: "Conjunctions",
+            keywords: "conjunction conjunctions coordinating subordinating correlative and but or because although since unless while so fanboys",
+            url: "parts-of-speech.html#conjunctions"
+        },
+        {
             title: "English Grammar",
             keywords: "english grammar sentence tenses language",
             url: "grammar.html"
