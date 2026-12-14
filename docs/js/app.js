@@ -1,111 +1,64 @@
-// GEMU BAYA HANA ILIMI
-// WEBSITE-WIDE LESSON SEARCH
+// GEMU BAYA HANA ILIMI - IMPROVED WEBSITE SEARCH
 
 document.addEventListener("DOMContentLoaded", function () {
-
-    console.log("Gemu Baya Hana Ilimi ya fara aiki!");
-
     const search = document.getElementById("lessonSearch");
-
     if (!search) return;
 
-        const lessons = [
-        {
-            title: "Parts of Speech",
-            keywords: "parts of speech noun pronoun verb adjective adverb preposition conjunction interjection",
-            url: "parts-of-speech.html"
-        },
-        {
-            title: "Pronouns",
-            keywords: "pronoun pronouns personal reflexive possessive demonstrative interrogative relative indefinite reciprocal",
-            url: "parts-of-speech.html#pronouns"
-        },
-        {
-            title: "Verbs",
-            keywords: "verb verbs action auxiliary helping main modal transitive intransitive regular irregular finite nonfinite tense aspect voice phrasal gerund infinitive",
-            url: "parts-of-speech.html#verbs"
-        },
-        {
-            title: "Adjectives",
-            keywords: "adjective adjectives descriptive quantitative numeral demonstrative possessive interrogative distributive proper compound degrees comparison comparative superlative",
-            url: "parts-of-speech.html#adjectives"
-        },
-        {
-            title: "Adverbs",
-            keywords: "adverb adverbs manner time place frequency degree position formation",
-            url: "parts-of-speech.html#adverbs"
-        },
-        {
-            title: "Prepositions",
-            keywords: "preposition prepositions time place direction movement position under over in on at between among into through across",
-            url: "parts-of-speech.html#prepositions"
-        },
-        {
-            title: "Conjunctions",
-            keywords: "conjunction conjunctions coordinating subordinating correlative and but or because although since unless while so fanboys",
-            url: "parts-of-speech.html#conjunctions"
-        },
-        {
-            title: "English Grammar",
-            keywords: "english grammar sentence tenses language",
-            url: "grammar.html"
-        },
-        {
-            title: "Government Studies",
-            keywords: "government democracy constitution politics citizenship",
-            url: "government.html"
-        }
+    const lessons = [
+        {title:"English Grammar", keywords:"english grammar turanci nahawu sentence tenses language", url:"grammar.html"},
+        {title:"Parts of Speech", keywords:"noun pronoun verb adjective adverb preposition conjunction interjection rukunin kalmomi", url:"parts-of-speech.html"},
+        {title:"Government Studies", keywords:"government democracy constitution politics citizenship political science gwamnati siyasa tsarin mulki", url:"subjects/government.html"},
+        {title:"Hausa Language", keywords:"hausa language harshen hausa nahawu adabi sautuka rubutu karatu", url:"subjects/hausa.html"},
+        {title:"Mathematics", keywords:"maths mathematics lissafi numbers algebra geometry statistics probability fractions", url:"subjects/mathematics.html"},
+        {title:"Biology", keywords:"biology halittu plants animals cells genetics ecology nutrition ilimin halittu", url:"subjects/biology.html"},
+        {title:"Chemistry", keywords:"chemistry atoms elements compounds acids bases reactions sinadarai", url:"subjects/chemistry.html"},
+        {title:"Physics", keywords:"physics motion force energy heat waves light electricity makamashi", url:"subjects/physics.html"},
+        {title:"Economics", keywords:"economics scarcity demand supply market money banking inflation tattalin arziki", url:"subjects/economics.html"},
+        {title:"Geography", keywords:"geography maps climate weather population environment landforms kasa yanayi taswira", url:"subjects/geography.html"},
+        {title:"Computer Science", keywords:"computer science hardware software programming algorithms internet cybersecurity kwamfuta", url:"subjects/computer-science.html"},
+        {title:"Accounting", keywords:"accounting ledger debit credit assets liabilities financial statements lissafin kudi", url:"subjects/accounting.html"},
+        {title:"Civic Education", keywords:"civic education citizenship rights responsibilities democracy peace hakkin dan kasa", url:"subjects/civic-education.html"},
+        {title:"Literature", keywords:"literature prose poetry drama stories african world literary analysis adabi wakoki labarai", url:"subjects/literature.html"}
     ];
-        
 
     search.addEventListener("input", function () {
-
         const word = search.value.toLowerCase().trim();
+        const old = document.getElementById("searchResults");
+        if (old) old.remove();
+        if (!word) return;
 
-        let oldResults = document.getElementById("searchResults");
-
-        if (oldResults) oldResults.remove();
-
-        if (word === "") return;
-
-        const results = lessons.filter(function (lesson) {
-            return (
-                lesson.title.toLowerCase().includes(word) ||
-                lesson.keywords.includes(word)
-            );
+        const results = lessons.filter(function (item) {
+            const searchable = (item.title + " " + item.keywords).toLowerCase();
+            return searchable.includes(word);
         });
 
-        const resultBox = document.createElement("div");
-        resultBox.id = "searchResults";
-        resultBox.style.background = "white";
-        resultBox.style.padding = "15px";
-        resultBox.style.margin = "10px";
-        resultBox.style.borderRadius = "8px";
+        const box = document.createElement("div");
+        box.id = "searchResults";
+        box.style.background = "#ffffff";
+        box.style.padding = "15px";
+        box.style.margin = "10px 0";
+        box.style.borderRadius = "8px";
+        box.style.boxShadow = "0 2px 8px rgba(0,0,0,0.12)";
 
         if (results.length > 0) {
+            const heading = document.createElement("strong");
+            heading.textContent = "Search Results / Sakamakon Bincike";
+            box.appendChild(heading);
 
-            results.forEach(function (lesson) {
-
+            results.forEach(function (item) {
                 const link = document.createElement("a");
-                link.href = lesson.url;
-                link.textContent = lesson.title;
+                link.href = item.url;
+                link.textContent = item.title;
                 link.style.display = "block";
-                link.style.padding = "12px";
+                link.style.padding = "10px";
                 link.style.color = "#123b75";
                 link.style.fontWeight = "bold";
-
-                resultBox.appendChild(link);
-
+                box.appendChild(link);
             });
-
         } else {
-
-            resultBox.textContent = "Ba a sami wannan darasi ba.";
-
+            box.textContent = "Ba a sami wannan darasi ba. Try another word / Gwada wata kalma.";
         }
 
-        search.insertAdjacentElement("afterend", resultBox);
-
+        search.insertAdjacentElement("afterend", box);
     });
-
 });

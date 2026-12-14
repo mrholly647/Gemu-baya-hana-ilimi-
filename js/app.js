@@ -31,6 +31,11 @@ document.addEventListener("DOMContentLoaded", function () {
             url: "parts-of-speech.html#adjectives"
         },
         {
+            title: "Adverbs",
+            keywords: "adverb adverbs manner time place frequency degree position formation",
+            url: "parts-of-speech.html#adverbs"
+        },
+        {
             title: "English Grammar",
             keywords: "english grammar sentence tenses language",
             url: "grammar.html"
